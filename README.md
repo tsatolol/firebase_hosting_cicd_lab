@@ -1,8 +1,11 @@
 # Firebase Hosting CI/CD Lab
 
+> [!IMPORTANT]
+> **GCP 環境は破棄済み（2026-11-28）。** 検証を終えたため、GCP プロジェクト（`fhcl-admin-91cf` / `fhcl-stg-91cf` / `fhcl-prod-91cf`）を削除した。下の URL にはアクセスできず、デプロイ系のワークフロー（`preview` / `deploy-stg` / `deploy-prod` / `terraform`）も動かない。このリポジトリは記録として残している。動作確認の結果は [docs/verification.md](docs/verification.md)、もう一度動かす場合は [docs/setup.md](docs/setup.md) の手順で新しいプロジェクトを作り直す（同じプロジェクト ID は使えないため、別のサフィックスになる）。
+
 Google Cloud（Firebase Hosting）と GitHub Actions で、1 ファイルの HTML ページを stg / prod の 2 環境へデプロイするパイプラインの検証用リポジトリ。インフラは Terraform で管理し、GCP への認証はすべて Workload Identity 連携（サービスアカウントキーなし）で行う。
 
-| 環境 | URL | デプロイのきっかけ |
+| 環境 | URL（破棄済み） | デプロイのきっかけ |
 | --- | --- | --- |
 | preview | `https://fhcl-stg-xxxx--pr-<番号>-<ランダム>.web.app` | PR を作成・更新したとき（7 日で失効） |
 | stg | https://fhcl-stg-91cf.web.app | `main` へのマージ |
